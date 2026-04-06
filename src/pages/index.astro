@@ -1,0 +1,278 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { linhas } from "../data/linhas.ts";
+
+const destaques = linhas.slice(0, 3);
+---
+
+<Layout>
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b-2 border-[var(--color-ink)]">
+    <div class="absolute inset-0 bg-grid opacity-60" aria-hidden="true"></div>
+    <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[var(--color-brand-500)] opacity-20 blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:py-28 md:items-center">
+      <div>
+        <span class="chip">
+          <span class="h-2 w-2 rounded-full bg-[var(--color-brand-600)] animate-pulse"></span>
+          Em circulação · Paços de Ferreira
+        </span>
+
+        <h1 class="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
+          A tua cidade,<br />
+          <span class="relative inline-block">
+            <span class="relative z-10 text-[var(--color-brand-600)]">à distância</span>
+            <span class="absolute inset-x-0 bottom-1 h-3 -rotate-1 bg-[var(--color-brand-100)]" aria-hidden="true"></span>
+          </span>
+          <br />de um bilhete.
+        </h1>
+
+        <p class="mt-6 max-w-xl text-lg text-[var(--color-ink-soft)]/80">
+          Seis linhas urbanas a ligar todos os cantos de Paços de Ferreira.
+          Frequente, pontual e — claro — com o vermelho que conheces.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="/linhas" class="btn-brand">
+            Ver linhas e horários
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="/sobre" class="btn-ghost">Sobre nós</a>
+        </div>
+
+        <dl class="mt-12 grid max-w-md grid-cols-3 gap-6 border-t-2 border-dashed border-[var(--color-ink)]/20 pt-6">
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]/60">Linhas</dt>
+            <dd class="mt-1 font-display text-3xl font-bold">6</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]/60">Paragens</dt>
+            <dd class="mt-1 font-display text-3xl font-bold">84</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]/60">Anos</dt>
+            <dd class="mt-1 font-display text-3xl font-bold">62</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Cartão "ticket" decorativo -->
+      <div class="relative">
+        <div class="card relative rotate-2 p-7">
+          <div class="flex items-center justify-between border-b-2 border-dashed border-[var(--color-ink)]/30 pb-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Bilhete urbano</p>
+              <p class="mt-1 font-display text-2xl font-bold">Paços de Ferreira</p>
+            </div>
+            <div class="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--color-brand-600)] font-display text-2xl font-bold text-white shadow-[3px_3px_0_0_var(--color-ink)]">U1</div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Origem</p>
+              <p class="mt-1 font-bold">Terminal Central</p>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Destino</p>
+              <p class="mt-1 font-bold">Freamunde</p>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Partida</p>
+              <p class="mt-1 font-mono font-bold">08:20</p>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Chegada</p>
+              <p class="mt-1 font-mono font-bold">08:42</p>
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between border-t-2 border-dashed border-[var(--color-ink)]/30 pt-4">
+            <div class="flex gap-1">
+              <span class="h-1 w-6 rounded bg-[var(--color-ink)]"></span>
+              <span class="h-1 w-2 rounded bg-[var(--color-ink)]"></span>
+              <span class="h-1 w-4 rounded bg-[var(--color-ink)]"></span>
+              <span class="h-1 w-6 rounded bg-[var(--color-ink)]"></span>
+              <span class="h-1 w-3 rounded bg-[var(--color-ink)]"></span>
+              <span class="h-1 w-5 rounded bg-[var(--color-ink)]"></span>
+            </div>
+            <p class="font-display text-2xl font-bold text-[var(--color-brand-600)]">€ 1,35</p>
+          </div>
+
+          <span class="absolute -left-3 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full border-2 border-[var(--color-ink)] bg-[var(--color-paper)]"></span>
+          <span class="absolute -right-3 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full border-2 border-[var(--color-ink)] bg-[var(--color-paper)]"></span>
+        </div>
+
+        <!-- Pequeno cartão flutuante -->
+        <div class="card absolute -bottom-6 -left-6 -rotate-3 p-4 pr-6">
+          <div class="flex items-center gap-3">
+            <div class="grid h-10 w-10 place-items-center rounded-full bg-[var(--color-brand-50)]">
+              <svg class="h-5 w-5 text-[var(--color-brand-600)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Próximo</p>
+              <p class="font-mono text-sm font-bold">em 4 min</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="relative border-y-2 border-[var(--color-ink)] bg-[var(--color-brand-600)] py-3 text-white overflow-hidden">
+      <div class="flex animate-marquee whitespace-nowrap font-display text-2xl font-bold uppercase tracking-tight">
+        <div class="flex shrink-0 items-center gap-8 px-4">
+          <span>Freamunde</span><span>★</span>
+          <span>Carvalhosa</span><span>★</span>
+          <span>Sanfins de Ferreira</span><span>★</span>
+          <span>Penamaior</span><span>★</span>
+          <span>Meixomil</span><span>★</span>
+          <span>Lamoso</span><span>★</span>
+          <span>Arreigada</span><span>★</span>
+        </div>
+        <div class="flex shrink-0 items-center gap-8 px-4" aria-hidden="true">
+          <span>Freamunde</span><span>★</span>
+          <span>Carvalhosa</span><span>★</span>
+          <span>Sanfins de Ferreira</span><span>★</span>
+          <span>Penamaior</span><span>★</span>
+          <span>Meixomil</span><span>★</span>
+          <span>Lamoso</span><span>★</span>
+          <span>Arreigada</span><span>★</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section class="mx-auto max-w-7xl px-5 py-20">
+    <div class="flex items-end justify-between gap-6">
+      <div>
+        <span class="chip">★ Em destaque</span>
+        <h2 class="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">
+          As linhas mais procuradas
+        </h2>
+      </div>
+      <a href="/linhas" class="hidden md:inline-flex font-bold underline decoration-[var(--color-brand-600)] decoration-4 underline-offset-4 hover:text-[var(--color-brand-600)]">
+        Ver todas →
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        destaques.map((linha) => (
+          <article class="card group flex flex-col p-6 transition-transform hover:-translate-y-1">
+            <div class="flex items-center justify-between">
+              <div
+                class="grid h-14 w-14 place-items-center rounded-2xl font-display text-xl font-bold text-white shadow-[3px_3px_0_0_var(--color-ink)]"
+                style={`background-color: ${linha.cor}`}
+              >
+                {linha.numero}
+              </div>
+              {linha.destaque && <span class="chip !bg-[var(--color-brand-50)]">{linha.destaque}</span>}
+            </div>
+
+            <h3 class="mt-5 font-display text-xl font-bold leading-tight">{linha.nome}</h3>
+
+            <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <dt class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Duração</dt>
+                <dd class="font-mono font-bold">{linha.duracao}</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Frequência</dt>
+                <dd class="font-mono font-bold">{linha.frequencia}</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Primeiro</dt>
+                <dd class="font-mono font-bold">{linha.primeiroAutocarro}</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Último</dt>
+                <dd class="font-mono font-bold">{linha.ultimoAutocarro}</dd>
+              </div>
+            </dl>
+
+            <a href={`/linhas#${linha.numero}`} class="mt-6 inline-flex items-center gap-2 font-bold text-[var(--color-brand-600)] transition-all group-hover:gap-3">
+              Ver detalhes
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="border-y-2 border-[var(--color-ink)] bg-[var(--color-cream)]">
+    <div class="mx-auto max-w-7xl px-5 py-20">
+      <div class="grid gap-12 md:grid-cols-3">
+        <div>
+          <div class="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--color-ink)] text-white shadow-[4px_4px_0_0_var(--color-brand-600)]">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2v20M2 12h20" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-display text-2xl font-bold">Cobre toda a cidade</h3>
+          <p class="mt-3 text-[var(--color-ink-soft)]/80">
+            6 carreiras, 84 paragens, freguesias dos quatro cantos do concelho.
+            Onde precisas de ir, há um Pacense a passar.
+          </p>
+        </div>
+
+        <div>
+          <div class="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--color-ink)] text-white shadow-[4px_4px_0_0_var(--color-brand-600)]">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-display text-2xl font-bold">Pontual ao minuto</h3>
+          <p class="mt-3 text-[var(--color-ink-soft)]/80">
+            98% dos serviços cumpridos no horário previsto. E quando há atrasos,
+            avisamos no nosso Instagram em tempo real.
+          </p>
+        </div>
+
+        <div>
+          <div class="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--color-ink)] text-white shadow-[4px_4px_0_0_var(--color-brand-600)]">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-display text-2xl font-bold">Passe jovem €15</h3>
+          <p class="mt-3 text-[var(--color-ink-soft)]/80">
+            Estudantes andam todo o mês por menos de meio café por dia.
+            Mostra a tua identificação e voa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mx-auto max-w-7xl px-5 py-24">
+    <div class="card relative overflow-hidden p-10 md:p-16">
+      <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[var(--color-brand-500)] opacity-20 blur-3xl" aria-hidden="true"></div>
+      <div class="relative grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
+        <div>
+          <h2 class="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+            Pronto para apanhar o próximo?
+          </h2>
+          <p class="mt-4 max-w-xl text-lg text-[var(--color-ink-soft)]/80">
+            Consulta os horários atualizados ou fala connosco. Estamos aqui para ajudar a planeares a tua viagem.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3 md:items-end">
+          <a href="/linhas" class="btn-brand w-full justify-center md:w-auto">Ver horários</a>
+          <a href="/sobre" class="btn-ghost w-full justify-center md:w-auto">Falar connosco</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

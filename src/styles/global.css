@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Marca - Vermelho Pacense */
+  --color-brand-50: #fff1f1;
+  --color-brand-100: #ffdfdf;
+  --color-brand-200: #ffc5c5;
+  --color-brand-300: #ff9c9c;
+  --color-brand-400: #ff6262;
+  --color-brand-500: #ff2d2d;
+  --color-brand-600: #e60000;
+  --color-brand-700: #c10000;
+  --color-brand-800: #9b0a0a;
+  --color-brand-900: #7f1010;
+  --color-brand-950: #450303;
+
+  /* Acentos vibrantes complementares */
+  --color-cream: #fff8ef;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #1a1a1a;
+  --color-paper: #fafaf7;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Padrão decorativo - listras "rota" */
+.bg-stripes {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-brand-600) 0,
+    var(--color-brand-600) 14px,
+    var(--color-ink) 14px,
+    var(--color-ink) 28px
+  );
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-noise {
+  background-image: radial-gradient(rgba(10, 10, 10, 0.08) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Botão principal estilo "ticket" */
+.btn-brand {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-brand-600)] px-6 py-3 font-bold text-white shadow-[4px_4px_0_0_var(--color-ink)] transition-transform hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--color-brand-300)];
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-[var(--color-ink)] bg-white px-6 py-3 font-bold text-[var(--color-ink)] shadow-[4px_4px_0_0_var(--color-ink)] transition-transform hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--color-brand-300)];
+}
+
+.chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-[var(--color-ink)] bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider;
+}
+
+.card {
+  @apply rounded-3xl border-2 border-[var(--color-ink)] bg-white shadow-[6px_6px_0_0_var(--color-ink)];
+}
+
+/* Animação subtil */
+@keyframes drive {
+  0% { transform: translateX(-10%); }
+  100% { transform: translateX(110%); }
+}
+
+.animate-drive {
+  animation: drive 18s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}

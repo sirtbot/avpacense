@@ -1,0 +1,218 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const marcos = [
+  { ano: "1962", titulo: "Fundação", texto: "Nasce a Autoviação Pacense com 3 autocarros e uma única linha." },
+  { ano: "1985", titulo: "Expansão", texto: "Chegamos a todas as freguesias do concelho." },
+  { ano: "2008", titulo: "Renovação", texto: "Modernização total da frota com autocarros mais limpos." },
+  { ano: "2024", titulo: "Eléctricos", texto: "Primeiros 4 autocarros 100% eléctricos a entrar em circulação." },
+];
+---
+
+<Layout title="Sobre / Contactos — Autoviação Pacense">
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b-2 border-[var(--color-ink)]">
+    <div class="absolute inset-0 bg-grid opacity-50" aria-hidden="true"></div>
+    <div class="absolute -top-32 -left-20 h-96 w-96 rounded-full bg-[var(--color-brand-500)] opacity-20 blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:py-28 md:items-center">
+      <div>
+        <span class="chip">★ Desde 1962</span>
+        <h1 class="mt-5 font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+          Há mais de <span class="text-[var(--color-brand-600)]">60 anos</span> a mover Paços de Ferreira.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-[var(--color-ink-soft)]/80">
+          Começámos com 3 autocarros e muita vontade. Hoje somos a empresa que
+          liga estudantes às escolas, trabalhadores às fábricas e famílias a casa.
+          Tudo de vermelho vestido — como sempre.
+        </p>
+
+        <dl class="mt-10 grid max-w-md grid-cols-3 gap-6 border-t-2 border-dashed border-[var(--color-ink)]/20 pt-6">
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]/60">Frota</dt>
+            <dd class="mt-1 font-display text-3xl font-bold">28</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]/60">Equipa</dt>
+            <dd class="mt-1 font-display text-3xl font-bold">52</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-soft)]/60">Pax/dia</dt>
+            <dd class="mt-1 font-display text-3xl font-bold">7k</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Mosaico decorativo -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="card -rotate-2 aspect-[4/5] overflow-hidden p-0">
+          <div class="grid h-full place-items-center bg-[var(--color-brand-600)] text-white">
+            <div class="text-center">
+              <p class="font-display text-7xl font-bold leading-none">62</p>
+              <p class="mt-2 text-sm font-bold uppercase tracking-widest">Anos</p>
+            </div>
+          </div>
+        </div>
+        <div class="card mt-10 rotate-2 aspect-[4/5] overflow-hidden p-0">
+          <div class="grid h-full place-items-center bg-[var(--color-ink)] text-white">
+            <svg viewBox="0 0 120 120" class="h-32 w-32" fill="none" aria-hidden="true">
+              <rect x="20" y="35" width="80" height="50" rx="6" stroke="white" stroke-width="3" />
+              <rect x="28" y="44" width="20" height="14" fill="white" />
+              <rect x="52" y="44" width="20" height="14" fill="white" />
+              <rect x="76" y="44" width="16" height="14" fill="white" />
+              <circle cx="38" cy="90" r="8" fill="var(--color-brand-600)" stroke="white" stroke-width="3" />
+              <circle cx="82" cy="90" r="8" fill="var(--color-brand-600)" stroke="white" stroke-width="3" />
+              <path d="M20 70h80" stroke="var(--color-brand-600)" stroke-width="3" />
+            </svg>
+          </div>
+        </div>
+        <div class="card col-span-2 -rotate-1 p-5">
+          <p class="font-display text-2xl font-bold leading-tight">
+            "Não vendemos viagens.<br />
+            <span class="text-[var(--color-brand-600)]">Aproximamos pessoas.</span>"
+          </p>
+          <p class="mt-2 text-sm text-[var(--color-ink-soft)]/60">— Manuel Pacheco, fundador</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Linha do tempo -->
+  <section class="border-b-2 border-[var(--color-ink)] bg-[var(--color-cream)]">
+    <div class="mx-auto max-w-7xl px-5 py-20">
+      <span class="chip">★ A nossa história</span>
+      <h2 class="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">
+        Marcos pelo caminho
+      </h2>
+
+      <ol class="mt-12 grid gap-6 md:grid-cols-4">
+        {
+          marcos.map((m, i) => (
+            <li class="card relative p-6">
+              <div class="absolute -top-4 left-6 grid h-8 px-3 place-items-center rounded-full bg-[var(--color-brand-600)] font-mono text-xs font-bold text-white shadow-[2px_2px_0_0_var(--color-ink)]">
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <p class="font-display text-3xl font-bold text-[var(--color-brand-600)]">{m.ano}</p>
+              <h3 class="mt-2 font-display text-lg font-bold">{m.titulo}</h3>
+              <p class="mt-2 text-sm text-[var(--color-ink-soft)]/70">{m.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Contactos -->
+  <section id="contactos" class="mx-auto max-w-7xl px-5 py-20">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+      <div>
+        <span class="chip">★ Contactos</span>
+        <h2 class="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">
+          Vamos falar?
+        </h2>
+        <p class="mt-5 max-w-md text-lg text-[var(--color-ink-soft)]/80">
+          Tens uma sugestão? Achaste algum perdido no autocarro? Queres trabalhar connosco? Diz-nos.
+        </p>
+
+        <ul class="mt-10 space-y-5">
+          <li class="flex items-start gap-4">
+            <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[var(--color-brand-50)] text-[var(--color-brand-600)]">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Morada</p>
+              <p class="mt-0.5 font-bold">Rua da Estação, 12</p>
+              <p class="text-[var(--color-ink-soft)]/70">4590-505 Paços de Ferreira</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[var(--color-brand-50)] text-[var(--color-brand-600)]">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Telefone</p>
+              <a href="tel:+351255860100" class="mt-0.5 block font-mono font-bold hover:text-[var(--color-brand-600)]">+351 255 860 100</a>
+              <p class="text-sm text-[var(--color-ink-soft)]/60">Seg–Sex · 08:00–19:00</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[var(--color-brand-50)] text-[var(--color-brand-600)]">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Email</p>
+              <a href="mailto:geral@autoviacaopacense.pt" class="mt-0.5 block font-bold hover:text-[var(--color-brand-600)]">geral@autoviacaopacense.pt</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Formulário -->
+      <form class="card p-8" onsubmit="event.preventDefault(); alert('Mensagem enviada (demonstração).');">
+        <h3 class="font-display text-2xl font-bold">Envia-nos uma mensagem</h3>
+        <p class="mt-1 text-sm text-[var(--color-ink-soft)]/60">Respondemos dentro de 24h em dias úteis.</p>
+
+        <div class="mt-6 grid gap-5">
+          <div class="grid gap-4 md:grid-cols-2">
+            <label class="flex flex-col gap-1.5">
+              <span class="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Nome</span>
+              <input
+                type="text"
+                required
+                placeholder="O teu nome"
+                class="rounded-xl border-2 border-[var(--color-ink)] bg-white px-4 py-3 font-medium placeholder:text-[var(--color-ink-soft)]/40 focus:outline-none focus:ring-4 focus:ring-[var(--color-brand-200)]"
+              />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Email</span>
+              <input
+                type="email"
+                required
+                placeholder="tu@exemplo.pt"
+                class="rounded-xl border-2 border-[var(--color-ink)] bg-white px-4 py-3 font-medium placeholder:text-[var(--color-ink-soft)]/40 focus:outline-none focus:ring-4 focus:ring-[var(--color-brand-200)]"
+              />
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Assunto</span>
+            <select
+              class="rounded-xl border-2 border-[var(--color-ink)] bg-white px-4 py-3 font-medium focus:outline-none focus:ring-4 focus:ring-[var(--color-brand-200)]"
+            >
+              <option>Reclamação ou sugestão</option>
+              <option>Perdidos e achados</option>
+              <option>Passes e bilhetes</option>
+              <option>Trabalhar connosco</option>
+              <option>Outro</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-soft)]/60">Mensagem</span>
+            <textarea
+              rows="5"
+              required
+              placeholder="Conta-nos…"
+              class="rounded-xl border-2 border-[var(--color-ink)] bg-white px-4 py-3 font-medium placeholder:text-[var(--color-ink-soft)]/40 focus:outline-none focus:ring-4 focus:ring-[var(--color-brand-200)]"
+            ></textarea>
+          </label>
+
+          <button type="submit" class="btn-brand mt-2 self-start">
+            Enviar mensagem
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</Layout>
